@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WMTI · By AWMC TEAM ver 2026-04-11</title>
+  <title>WMTI · By AWMC TEAM ver 2026-06-14</title>
   <style>
     :root {
       --bg: #f5f7fa;
@@ -443,7 +443,7 @@
     <section class="hero">
       <div class="card hero-main">
         <div class="badge">WMTI</div>
-        <h1>你是哪一种wmc？ 2026.04.11</h1>
+        <h1>你是哪一种舞萌人？ 2026.06.14</h1>
         <p class="lead">仅供娱乐 · 结果不代表任何官方评价</p>
         <div class="hero-actions">
           <button class="btn-primary hidden" id="retestBtn" data-umami-event="retest">重新测试</button>
@@ -457,7 +457,7 @@
       </div>
     </section>
 
-    <section class="section card lucdn-block" aria-label="语鹿云盾">
+    <!-- <section class="section card lucdn-block" aria-label="语鹿云盾">
       <a
         class="lucdn-link"
         href="https://www.lucdn.cn/?utm_source=awmc"
@@ -477,7 +477,9 @@
       </a>
       <p class="lucdn-note">
         感谢语鹿云盾提供的 CDN 分发服务。注册时可以通过邀请码获得优惠！邀请码：<span class="invite-code">382O4X</span>
-      </p>
+      </p> -->
+      <script src="//js.llk.hk" data-site-id="4f76f700" async></script>
+
     </section>
 
     <div id="expandedMain">
@@ -548,7 +550,7 @@
       <a href="https://qm.qq.com/q/QenZ4tVgA2" target="_blank" rel="noopener" title="QQ 群 1072033605" data-umami-event="qq-group">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.395 15.035a39.548 39.548 0 0 0-1.278-2.477c.252-1.49.346-3.089.181-4.568-.26-2.322-1.129-4.25-2.554-5.462C16.726 1.628 15.267 1 13.727 1h-.454C11.733 1 10.274 1.628 9.256 2.528 7.831 3.74 6.962 5.668 6.702 7.99c-.165 1.479-.071 3.078.181 4.568a39.548 39.548 0 0 0-1.278 2.477c-.652 1.406-1.193 2.927-1.008 3.64.17.654.817.576 1.548.263a19.4 19.4 0 0 0 1.677-.871c.719 1.091 1.738 1.835 2.864 2.286-.472.396-.816.903-.96 1.478-.088.353.068.663.382.81.629.294 1.55.15 2.396-.232a4.322 4.322 0 0 0 .996-.703 4.322 4.322 0 0 0 .996.703c.846.382 1.767.526 2.396.232.314-.147.47-.457.382-.81-.144-.575-.488-1.082-.96-1.478 1.126-.451 2.145-1.195 2.864-2.286a19.4 19.4 0 0 0 1.677.871c.731.313 1.378.391 1.548-.263.185-.713-.356-2.234-1.008-3.64z"/></svg>
       </a>
-      <a href="https://github.com/Michaelwucoc/wmti" target="_blank" rel="noopener" title="GitHub" data-umami-event="github">
+      <a href="https://github.com/AWMC-TEAM/wmti" target="_blank" rel="noopener" title="GitHub" data-umami-event="github">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
       </a>
     </div>
@@ -567,7 +569,7 @@
       { title: '🎵 二、操作与技术（7–12）', start: 7, end: 12 },
       { title: '👥 三、机厅行为（13–18）', start: 13, end: 18 },
       { title: '🔥 四、挑战与心态（19–24）', start: 19, end: 24 },
-      { title: '🧨 五、梗向（舞萌特色）（25–30）', start: 25, end: 30 }
+      { title: '🆕 五、版本机制与舞萌文化（25–30）', start: 25, end: 30 }
     ];
 
     /**
@@ -575,36 +577,36 @@
      * 键：S P F C lone soc E M（soc = 社交，避免与稳定 S 混淆）
      */
     const questions = [
-      { id: 1, text: '你选歌更像：', optionA: '这首我还能再推分。。', optionB: '没打过？来试试。', a: { S: 1 }, b: { P: 1 } },
-      { id: 2, text: '看到新曲上线：', optionA: '吃分歌？？我要去玩！', optionB: '先听歌好不好听，看情况玩。', optionC: '给我开我就玩', a: { M: 1 }, b: { E: 1 }, c: { E: 0 } },
-      { id: 3, text: '面对一首 你已经打了 100.4999 的乐曲：', optionA: '刷到 SSS+ 才走', optionB: '打一两次就换', a: { S: 1 }, b: { P: 1 } },
-      { id: 4, text: '面对高于你能力的谱面：', optionA: '暂时不碰，先提升底力。', optionB: '直接开冲', a: { S: 1 }, b: { P: 1 } },
-      { id: 5, text: '你更常：', optionA: '固定歌单循环刷', optionB: '每次都换歌', optionC: '看情况', a: { S: 1 }, b: { P: 1 }, c: { S: 0.5, P: 0.5 } },
-      { id: 6, text: '如果一首歌差一点 SSS：', optionA: '再来一次！', optionB: '算了下一首', a: { S: 1 }, b: { P: 1 } },
-      { id: 7, text: '你打歌更依赖：', optionA: '背谱 / 记手法', optionB: '临场反应（初见）', a: { C: 1 }, b: { F: 1 } },
-      { id: 8, text: '推AP爆 Great 时：', optionA: '每次快AP了心态爆炸，这什么东西啊！', optionB: '没事还能接受，只是觉得AP差一点。', a: { C: 1 }, b: { F: 1 } },
-      { id: 9, text: '你会不会看别人的手元视频：', optionA: '经常反复研究', optionB: '偶尔看或不看', optionC: '难的会看，能靠自己尽量靠自己', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5 } },
-      { id: 10, text: '遇到不会的段：', optionA: '研究谱面确认和手元', optionB: '多打几次凭感觉', optionC: '内屏，启动！', a: { C: 1 }, b: { F: 0.5 }, c: { F: 1 } },
-      { id: 11, text: '对「判定延迟 A / B 的修改」：', optionA: '很敏感', optionB: '无所谓', a: { C: 1 }, b: { F: 1 } },
-      { id: 12, text: '你是：', optionA: '目押玩家', optionB: '音押玩家', optionC: '两者兼有', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5, C: 0.5 } },
-      { id: 13, text: '去机厅：', optionA: '自己打', optionB: '找人一起/约勤', a: { lone: 1 }, b: { soc: 1 } },
-      { id: 14, text: '有人围观：', optionA: '感到紧张', optionB: '肾上腺素飙升！', a: { lone: 1 }, b: { soc: 1 } },
-      { id: 15, text: '排队时：', optionA: '默默等 / 自己玩', optionB: '会聊天 / 围观', a: { lone: 1 }, b: { soc: 1 } },
-      { id: 16, text: '拼机：', optionA: '不喜欢', optionB: '很喜欢', optionC: '有人就拼，没人就单刷', a: { lone: 1 }, b: { soc: 1 }, c: { soc: 0.5, lone: 0.5 } },
-      { id: 17, text: '看到大佬：', optionA: '偷偷看👀', optionB: '直接搭讪', optionC: '先线上打好关系再交往吧', optionD:'无视', a: { lone: 1 }, b: { soc: 1 }, c: { soc: 0.5 }, d: { lone: 1.5 } },
-      { id: 18, text: '你更像：', optionA: '机厅幽灵👻', optionB: '社交中心🎤', a: { lone: 1 }, b: { soc: 1 } },
-      { id: 19, text: '爆掉一首难歌：', optionA: '再来一次', optionB: '换歌', a: { S: 1 }, b: { P: 1 } },
-      { id: 20, text: '打不过的谱：', optionA: '练到会，我能行！', optionB: '先放着，别手癖了', a: { P: 1 }, b: { S: 1 } },
-      { id: 21, text: '连续掉分：', optionA: 'TRACK SKIP', optionB: '打完呗', a: { M: 1 }, b: { E: 1 } },
-      { id: 22, text: '你更容易：', optionA: '一首歌必须鸟加！', optionB: '随便玩玩咯～', a: { S: 1 }, b: { P: 1 } },
-      { id: 23, text: '面对瓶颈：', optionA: '在群内讨论一下，看看有什么推荐？', optionB: '先玩着，也许某天就能推分了呢？', a: { P: 1 }, b: { E: 1 } },
-      { id: 24, text: '你觉得：', optionA: '技术可以练出来', optionB: '有些东西靠天赋', a: { C: 1 }, b: { F: 1 } },
-      { id: 25, text: '关于「舞神」：', optionA: '我一定要当', optionB: '看别人当就行', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 26, text: '关于 Rating 16000+：', optionA: '人生目标之一', optionB: '能到就到，不强求', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 27, text: '看到别人 15 全鸟：', optionA: '卧槽我也要试试！', optionB: '和意为？那很强了。', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 28, text: '你对「卷 Rating」的看法：', optionA: '卧槽隆鼻，我也要成为舞萌大手子。', optionB: '有点累，睡觉。', optionC: 'Who cares?', a: { M: 1.4 }, b: { E: 0.5 }, c: { E: 1.4 } },
-      { id: 29, text: '打到高 Rating 后：', optionA: '我要理论谢谢。', optionB: '我是养老玩家。', optionC: '玩着吧，也许有一天呢。', a: { M: 1.4 }, b: { E: 1.4 }, c: { M: 0.5 } },
-      { id: 30, text: '如果你想要鸟加的歌没有鸟加，然而你突然有事：', optionA: '等会先，再来1pc。', optionB: '明天堵门哈哈。', a: { M: 1.4 }, b: { E: 1.4 } }
+      { id: 1, text: '日常选歌时，你的倾向更接近：', optionA: '优先选择仍有提分空间的熟悉曲目', optionB: '优先尝试尚未通关或未熟练的谱面', a: { S: 1 }, b: { P: 1 } },
+      { id: 2, text: '新版本新曲加入选歌列表后：', optionA: '先查定数与谱面信息，评估是否纳入推分计划', optionB: '先听 Preview，合口味再决定是否深入', optionC: '解禁即选，不做额外调研', a: { M: 1 }, b: { E: 1 }, c: { E: 0 } },
+      { id: 3, text: '某曲 Master 达成率卡在 SSS 与 SSS+ 之间（如 100.45%），反复差一点：', optionA: '拆段定位问题，继续复打', optionB: '先换歌，避免手部习惯固化', a: { S: 1 }, b: { P: 1 } },
+      { id: 4, text: '面对明显高于当前底力的高难谱面：', optionA: '暂避该难度，优先巩固基础再挑战', optionB: '直接上手，在实战中积累读谱经验', a: { S: 1 }, b: { P: 1 } },
+      { id: 5, text: '单局内的选歌策略，你更常采用：', optionA: '固定歌单循环练习，追求稳定发挥', optionB: '轮换不同曲目，保持新鲜感与广度', a: { S: 1 }, b: { P: 1 } },
+      { id: 6, text: '单曲达成率距离 S 级阈值仅差少许：', optionA: '立即复打，尝试在本局内突破', optionB: '切换曲目，避免无效 Track 消耗', a: { S: 1 }, b: { P: 1 } },
+      { id: 7, text: '你的打法更依赖：', optionA: '谱面记忆与固定手法', optionB: '临场读谱与即时反应', a: { C: 1 }, b: { F: 1 } },
+      { id: 8, text: 'ALL PERFECT 推进过程中出现 Great 判定：', optionA: '影响专注度，需调整节奏后再战', optionB: '可接受，视为正常波动继续推进', a: { C: 1 }, b: { F: 1 } },
+      { id: 9, text: '面对高难度谱面，你对手元 / Reference 视频的依赖程度：', optionA: '会反复对照研究细节', optionB: '偶尔参考或不主动观看', optionC: '仅在必要时查阅，能自研则自研', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5 } },
+      { id: 10, text: '遇到尚未攻克的高难段落：', optionA: '查阅谱面确认与手元，制定解法', optionB: '通过多次试打凭体感适应', a: { C: 1 }, b: { F: 1 } },
+      { id: 11, text: '对机台「判定延迟 A / B」参数的调整：', optionA: '会精细校准并随环境变化微调', optionB: '使用默认值，不做额外调整', a: { C: 1 }, b: { F: 1 } },
+      { id: 12, text: '你的打点方式更偏向：', optionA: '目押（视觉读谱为主）', optionB: '音押（听觉节奏为主）', optionC: '两者结合，因谱而异', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5, C: 0.5 } },
+      { id: 13, text: '前往机厅游玩时，你通常：', optionA: '独自安排行程，单人练习为主', optionB: '与群友约勤或组队前往', a: { lone: 1 }, b: { soc: 1 } },
+      { id: 14, text: '打歌时有其他玩家围观：', optionA: '注意力分散，发挥容易受影响', optionB: '状态更易集中，表现往往更好', a: { lone: 1 }, b: { soc: 1 } },
+      { id: 15, text: '排队等候机台时：', optionA: '安静等待或自行消遣', optionB: '与周围玩家交流或观摩他人游玩', a: { lone: 1 }, b: { soc: 1 } },
+      { id: 16, text: '对于双人拼机（2P）游玩：', optionA: '偏好单人模式，较少参与拼机', optionB: '积极拼机，享受协作或对战氛围', optionC: '视现场情况，有人拼则拼、无人则单刷', a: { lone: 1 }, b: { soc: 1 }, c: { soc: 0.5, lone: 0.5 } },
+      { id: 17, text: '机厅内有高水平玩家在场：', optionA: '远距离观摩，不主动打扰', optionB: '主动搭话交流或请教', a: { lone: 1 }, b: { soc: 1 } },
+      { id: 18, text: '你在机厅中的社交存在感更接近：', optionA: '低调练习型，较少主动社交', optionB: '活跃交流型，常处于玩家互动中心', a: { lone: 1 }, b: { soc: 1 } },
+      { id: 19, text: '高难度曲目出现大幅失误（掉分 / 断 Combo）：', optionA: '同曲复打，尝试在本局内修正', optionB: '切换曲目，调整状态后再战', a: { S: 1 }, b: { P: 1 } },
+      { id: 20, text: '当前能力尚无法稳定通过的谱面：', optionA: '列入练习计划，持续攻克直至通过', optionB: '暂时搁置，待底力提升后再挑战', a: { P: 1 }, b: { S: 1 } },
+      { id: 21, text: '本局多曲连续成绩明显下滑：', optionA: '使用 Track Skip 提前结束本局', optionB: '打完全部 Track，不因波动中断', a: { M: 1 }, b: { E: 1 } },
+      { id: 22, text: '规划 Rating 时，Best50 由新曲 15 首 + 旧曲 35 首构成，你会：', optionA: '区分版本池，有目的地填充 Best 位', optionB: '不太细算，哪首分高自然进 Best', a: { S: 1, M: 0.5 }, b: { P: 1, E: 0.5 } },
+      { id: 23, text: '技术成长遇到明显瓶颈期：', optionA: '在社群中讨论，寻求曲目或练法建议', optionB: '维持日常游玩，等待状态自然突破', a: { P: 1 }, b: { E: 1 } },
+      { id: 24, text: '关于音游技术的成长，你的看法是：', optionA: '可通过系统练习稳步提升', optionB: '部分能力取决于先天节奏感与协调力', a: { C: 1 }, b: { F: 1 } },
+      { id: 25, text: '关于「舞神」称号（当月游玩曲目数达标）：', optionA: '会纳入个人目标并规划完成', optionB: '不刻意追求，随缘即可', a: { M: 1.4 }, b: { E: 1.4 } },
+      { id: 26, text: '选歌时遇到 Long 标记曲目（单次游玩消耗 2 track）：', optionA: '核对本局剩余 track，在合适位置安排 Long 曲', optionB: '随意选择，剩余不够则换别的', a: { M: 1.4 }, b: { E: 1.4 } },
+      { id: 27, text: '舞萌 DX 2026 更新后（PRiSM PLUS 界面、Long 曲、超觉醒等），对新机制：', optionA: '会主动了解并在实战中运用', optionB: '能打歌即可，不太关注版本变动', a: { M: 1.4 }, b: { E: 1.4 } },
+      { id: 28, text: '关于 ALL PERFECT 在 Rating 中的 +1 额外分（CiRCLE 版本起）：', optionA: '推分时会纳入 AP 目标', optionB: '达成率达标即可，AP 随缘', optionC: '不清楚 / 不在意具体规则', a: { M: 1.4 }, b: { E: 0.5, M: 0.5 }, c: { E: 1.4 } },
+      { id: 29, text: '旅行搭档达 9999 级后可「超觉醒」（等级重置、累计超觉醒次数）：', optionA: '会规划超觉醒以获取无限区域等加成', optionB: '等级够赶路用即可，不刻意超觉', a: { M: 1.4 }, b: { E: 1.4 } },
+      { id: 30, text: '目标曲目尚未取得 FC+（鸟加），但需提前离店：', optionA: '再开 1 PC 集中攻坚', optionB: '改日再访，不在本局勉强', a: { M: 1.4 }, b: { E: 1.4 } }
     ];
     /**
      *结果页的描述和曲绘将在这里配置
