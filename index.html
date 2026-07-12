@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WMTI · By AWMC TEAM ver 2026-06-14</title>
+  <title>WMTI · By AWMC TEAM ver 2026-07-12.6</title>
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f5f5f7;
       --card: #ffffff;
-      --text: #1a1a2e;
-      --sub: #6b7280;
-      --primary: #5468ff;
-      --primary-2: #7c6cff;
-      --line: #e5e7eb;
-      --shadow: 0 1px 4px rgba(0,0,0,0.06);
-      --radius: 14px;
+      --text: #191827;
+      --sub: #716f7f;
+      --primary: #6456e8;
+      --primary-2: #6456e8;
+      --accent: #6456e8;
+      --line: #e7e4ef;
+      --shadow: 0 4px 20px rgba(26, 24, 39, 0.05);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; }
@@ -26,7 +27,7 @@
       line-height: 1.6;
     }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 30px 24px; }
 
     .hero {
       display: grid;
@@ -34,6 +35,7 @@
       gap: 20px;
       align-items: stretch;
       margin-top: 10px;
+      position: relative;
     }
 
     .card {
@@ -43,13 +45,18 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-main { padding: 32px; }
+    .hero-main {
+      padding: 46px;
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+    }
 
     .badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(84,104,255,0.08);
+      background: rgba(100,86,232,0.09);
       color: var(--primary);
       font-weight: 700;
       font-size: 13px;
@@ -58,11 +65,12 @@
 
     h1 {
       margin: 0 0 12px;
-      font-size: clamp(26px, 4vw, 42px);
+      font-size: clamp(32px, 5vw, 56px);
       line-height: 1.2;
+      letter-spacing: -0.04em;
     }
 
-    .lead { color: var(--sub); font-size: 15px; margin-bottom: 18px; }
+    .lead { color: var(--sub); font-size: 16px; margin-bottom: 18px; max-width: 560px; }
 
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
 
@@ -136,6 +144,12 @@
 
     .test-wrap { padding: 24px; }
 
+    #testSection {
+      background: #fff;
+      border-color: var(--line);
+      padding: 30px;
+    }
+
     .progress-wrap {
       display: flex;
       justify-content: space-between;
@@ -148,7 +162,7 @@
     .progress {
       flex: 1;
       min-width: 140px;
-      height: 8px;
+      height: 10px;
       background: #eef0f4;
       border-radius: 999px;
       overflow: hidden;
@@ -160,6 +174,47 @@
       background: var(--primary);
       transition: width .35s cubic-bezier(.22,1,.36,1);
     }
+
+    .chapter-nav {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      margin: 18px 0 24px;
+      padding: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .chapter-tab {
+      position: relative;
+      min-width: 0;
+      padding: 11px 8px 10px;
+      border: 0;
+      border-radius: 0;
+      background: #fafafa;
+      color: var(--sub);
+      box-shadow: none;
+      text-align: left;
+    }
+
+    .chapter-tab:hover:not(:disabled) { transform: none; background: #fff; }
+    .chapter-tab:disabled { opacity: .48; }
+    .chapter-tab.active { background: #fff; color: var(--text); }
+    .chapter-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .chapter-number { display:block; margin-bottom:2px; font-size:10px; font-weight:800; letter-spacing:.08em; color:var(--primary); }
+    .chapter-name { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; font-weight:700; }
+    .chapter-tab.complete .chapter-number::after { content:"  ·"; color:#8f8b9d; }
 
     .page-step {
       font-size: 13px;
@@ -180,44 +235,61 @@
     }
 
     .block-title {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--primary);
       margin: 0 0 14px;
       padding-bottom: 8px;
-      border-bottom: 2px solid rgba(84,104,255,0.12);
+      border-bottom: 0;
+      padding: 8px 0 14px;
+      border-radius: 0;
+      background: transparent;
     }
 
     .question {
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      margin-bottom: 12px;
-      background: #fff;
+      padding: 24px;
+      border: 1px solid rgba(231,228,239,.9);
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,.92);
+      box-shadow: none;
+      transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
     }
 
-    .question h3 { font-size: 16px; margin: 0 0 10px; line-height: 1.45; }
+    .question.answered { border-color: rgba(100,86,232,.42); }
 
-    .options { display: grid; gap: 8px; }
+    .question-kicker { color:var(--sub); font-size:12px; font-weight:700; letter-spacing:.04em; margin-bottom:7px; }
+    .question h3 { font-size: clamp(17px, 2.1vw, 21px); margin: 0 0 16px; line-height: 1.55; letter-spacing:-.01em; }
+
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .options:has(.option:nth-child(3)) { grid-template-columns: 1fr; }
 
     label.option {
-      display: block;
-      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 14px 16px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: #fafbfd;
       cursor: pointer;
-      transition: all .15s ease;
+      transition: all .2s cubic-bezier(.22,1,.36,1);
     }
 
-    label.option:hover { border-color: rgba(84,104,255,0.35); background: #fff; }
+    label.option:hover { border-color: rgba(100,86,232,0.42); background: #fff; transform:none; box-shadow:none; }
     label.option:has(input:checked) {
       border-color: var(--primary);
-      background: rgba(84,104,255,0.04);
-      box-shadow: 0 0 0 1.5px rgba(84,104,255,0.18);
+      background: rgba(100,86,232,.055);
+      box-shadow: 0 0 0 1px rgba(100,86,232,.10);
     }
 
-    input[type="radio"] { margin-right: 10px; accent-color: var(--primary); vertical-align: middle; }
+    input[type="radio"] { position:absolute; opacity:0; pointer-events:none; }
+    .option-key { width:30px; height:30px; display:grid; place-items:center; border-radius:7px; border:1px solid #ddd9ea; background:#fff; color:#686577; font-size:12px; font-weight:800; transition:.15s ease; }
+    .option-copy { font-size:14px; line-height:1.55; color:#3f3d4c; }
+    label.option:has(input:checked) .option-key { background:var(--primary); border-color:var(--primary); color:white; transform:none; }
+    label.option:focus-within { outline: 2px solid rgba(100,86,232,.35); outline-offset: 2px; }
 
     .pager {
       display: flex;
@@ -225,6 +297,15 @@
       flex-wrap: wrap;
       margin-top: 18px;
       align-items: center;
+      position: sticky;
+      bottom: 12px;
+      z-index: 5;
+      padding: 12px;
+      border: 1px solid rgba(231,228,239,.92);
+      border-radius: 12px;
+      background: rgba(255,255,255,.94);
+      box-shadow: 0 8px 28px rgba(26,24,39,.08);
+      backdrop-filter: blur(10px);
     }
 
     .sound-toggle {
@@ -246,12 +327,13 @@
     .result-top { display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
 
     .result-main, .result-side { padding: 22px; }
+    .result-main { background:#fff; overflow:hidden; position:relative; }
 
     .type-code {
       font-size: clamp(32px, 5vw, 60px);
       line-height: 1;
       margin: 6px 0 10px;
-      color: var(--primary);
+      color:var(--primary);
       font-weight: 900;
       letter-spacing: 4px;
     }
@@ -433,6 +515,12 @@
       .container { padding: 16px; }
       .hero-main, .test-wrap, .result, .info-card { padding: 16px; }
       .mini-grid { grid-template-columns: 1fr; }
+      .options { grid-template-columns: 1fr; }
+      .question { padding:18px; }
+      label.option { min-height:68px; grid-template-columns:34px 1fr; }
+      .chapter-nav { grid-template-columns: repeat(3, 1fr); }
+      .chapter-tab { padding:9px 8px; }
+      .pager { bottom:8px; }
     }
   </style>
 </head>
@@ -443,8 +531,8 @@
     <section class="hero">
       <div class="card hero-main">
         <div class="badge">WMTI</div>
-        <h1>你是哪一种舞萌人？ 2026.06.14</h1>
-        <p class="lead">仅供娱乐 · 结果不代表任何官方评价</p>
+        <h1>你是哪一种舞萌人？ 2026.07.12.6</h1>
+        <p class="lead">请选择最接近真实习惯的选项，不必考虑理想状态。</p>
         <div class="hero-actions">
           <button class="btn-primary hidden" id="retestBtn" data-umami-event="retest">重新测试</button>
           <label class="sound-toggle">
@@ -487,10 +575,11 @@
     <section class="section card test-wrap" id="testSection">
       <div class="progress-wrap">
         <strong>总进度</strong>
-        <span class="page-step" id="pageStep">第 1 / 5 组</span>
-        <span id="progressText">0 / 30</span>
+        <span class="page-step" id="pageStep">第 1 / 6 组</span>
+        <span id="progressText">0 / 36</span>
       </div>
       <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <nav class="chapter-nav" id="chapterNav" aria-label="测试章节"></nav>
       <div id="quizPages"></div>
       <div class="pager">
         <button class="btn-secondary" type="button" id="prevBtn" disabled data-umami-event="prev-page">上一组</button>
@@ -519,7 +608,7 @@
 
       <div class="desc-grid">
         <div class="card desc-card">
-          <h4>四个维度比例</h4>
+          <h4>五个维度比例</h4>
           <div class="score-bars" id="scoreBars"></div>
         </div>
         <div class="card desc-card">
@@ -566,29 +655,50 @@
 </script>
   <script>
     const SECTIONS = [
-      { title: '🎯 一、选歌习惯（1–6）', start: 1, end: 6 },
-      { title: '🎵 二、操作与技术（7–12）', start: 7, end: 12 },
-      { title: '👥 三、机厅行为（13–18）', start: 13, end: 18 },
-      { title: '🔥 四、挑战与心态（19–24）', start: 19, end: 24 },
-      { title: '🆕 五、版本机制与舞萌文化（25–30）', start: 25, end: 30 }
+      { title: '一、选歌习惯' },
+      { title: '二、操作与技术' },
+      { title: '三、机厅、陪伴与关系' },
+      { title: '四、挑战与心态' },
+      { title: '五、成长、情绪与舞萌文化' },
+      { title: '六、游戏日常与明日方舟' }
     ];
+    const CHAPTER_NAMES = ['选歌', '技术', '机厅与关系', '挑战', '成长与情绪', '游戏日常'];
+
+    // 每组从对应题库随机抽取 6 题；同一浏览器会话内保持不变。
+    const QUESTION_POOLS = [
+      [1, 2, 3, 4, 5, 6, 37, 38],
+      [7, 8, 9, 10, 11, 12, 39, 40],
+      [13, 14, 15, 16, 17, 18, 41, 42, 43, 44],
+      [19, 20, 21, 22, 23, 24, 45, 46, 47, 48],
+      [25, 26, 27, 28, 29, 30, 49, 50, 51, 52],
+      [31, 32, 33, 34, 35, 36, 53, 54, 55, 56]
+    ];
+
+    // 题库、权重或结果算法变更时更新此值，避免旧答案混入新版测试。
+    const QUIZ_DATA_VERSION = '2026-07-12.5';
+    const storedDataVersion = localStorage.getItem('wmti_data_version');
+    if (storedDataVersion !== QUIZ_DATA_VERSION) {
+      localStorage.removeItem('wmti_answers');
+      sessionStorage.removeItem('wmti_question_set');
+      localStorage.setItem('wmti_data_version', QUIZ_DATA_VERSION);
+    }
 
     /**
      * a / b: 选择后累加的维度键与权重。
-     * 键：S P F C lone soc E M（soc = 社交，避免与稳定 S 混淆）
+     * 键：S P F C lone soc E M focus cross（soc = 社交，cross = 跨游）
      */
     const questions = [
       { id: 1, text: '日常选歌时，你的倾向更接近：', optionA: '优先选择仍有提分空间的熟悉曲目', optionB: '优先尝试尚未通关或未熟练的谱面', a: { S: 1 }, b: { P: 1 } },
-      { id: 2, text: '新版本新曲加入选歌列表后：', optionA: '先查定数与谱面信息，评估是否纳入推分计划', optionB: '先听 Preview，合口味再决定是否深入', optionC: '解禁即选，不做额外调研', a: { M: 1 }, b: { E: 1 }, c: { E: 0 } },
+      { id: 2, text: '新曲刚进选歌列表，还剩最后一个 Track：', optionA: '先选自己有把握的难度，留下稳定的初见记录', optionB: '直接选最想试的难度，初见翻车也没关系', optionC: '先听歌和看谱面风格，再凭当下感觉决定', a: { S: 1, M: 0.25 }, b: { P: 1, E: 0.25 }, c: { F: 0.6, E: 0.4 } },
       { id: 3, text: '某曲 Master 达成率卡在 SSS 与 SSS+ 之间（如 100.45%），反复差一点：', optionA: '拆段定位问题，继续复打', optionB: '先换歌，避免手部习惯固化', a: { S: 1 }, b: { P: 1 } },
       { id: 4, text: '面对明显高于当前底力的高难谱面：', optionA: '暂避该难度，优先巩固基础再挑战', optionB: '直接上手，在实战中积累读谱经验', a: { S: 1 }, b: { P: 1 } },
       { id: 5, text: '单局内的选歌策略，你更常采用：', optionA: '固定歌单循环练习，追求稳定发挥', optionB: '轮换不同曲目，保持新鲜感与广度', a: { S: 1 }, b: { P: 1 } },
       { id: 6, text: '单曲达成率距离 S 级阈值仅差少许：', optionA: '立即复打，尝试在本局内突破', optionB: '切换曲目，避免无效 Track 消耗', a: { S: 1 }, b: { P: 1 } },
       { id: 7, text: '你的打法更依赖：', optionA: '谱面记忆与固定手法', optionB: '临场读谱与即时反应', a: { C: 1 }, b: { F: 1 } },
-      { id: 8, text: 'ALL PERFECT 推进过程中出现 Great 判定：', optionA: '影响专注度，需调整节奏后再战', optionB: '可接受，视为正常波动继续推进', a: { C: 1 }, b: { F: 1 } },
+      { id: 8, text: '一个熟悉的段落突然连续出现偏差，你更常做的是：', optionA: '回想是读谱、节奏还是手法出了问题', optionB: '不在当下过度分析，先让手重新找回节奏', a: { C: 1 }, b: { F: 1 } },
       { id: 9, text: '面对高难度谱面，你对手元 / Reference 视频的依赖程度：', optionA: '会反复对照研究细节', optionB: '偶尔参考或不主动观看', optionC: '仅在必要时查阅，能自研则自研', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5 } },
       { id: 10, text: '遇到尚未攻克的高难段落：', optionA: '查阅谱面确认与手元，制定解法', optionB: '通过多次试打凭体感适应', a: { C: 1 }, b: { F: 1 } },
-      { id: 11, text: '对机台「判定延迟 A / B」参数的调整：', optionA: '会精细校准并随环境变化微调', optionB: '使用默认值，不做额外调整', a: { C: 1 }, b: { F: 1 } },
+      { id: 11, text: '换了一家机厅后，你总觉得打点和平时不一样：', optionA: '会用熟曲测试，再逐步调整设置或打法', optionB: '会先打几首适应，身体通常会自己找到感觉', a: { C: 1 }, b: { F: 1 } },
       { id: 12, text: '你的打点方式更偏向：', optionA: '目押（视觉读谱为主）', optionB: '音押（听觉节奏为主）', optionC: '两者结合，因谱而异', a: { C: 1 }, b: { F: 1 }, c: { F: 0.5, C: 0.5 } },
       { id: 13, text: '前往机厅游玩时，你通常：', optionA: '独自安排行程，单人练习为主', optionB: '与群友约勤或组队前往', a: { lone: 1 }, b: { soc: 1 } },
       { id: 14, text: '打歌时有其他玩家围观：', optionA: '注意力分散，发挥容易受影响', optionB: '状态更易集中，表现往往更好', a: { lone: 1 }, b: { soc: 1 } },
@@ -598,16 +708,42 @@
       { id: 18, text: '你在机厅中的社交存在感更接近：', optionA: '低调练习型，较少主动社交', optionB: '活跃交流型，常处于玩家互动中心', a: { lone: 1 }, b: { soc: 1 } },
       { id: 19, text: '高难度曲目出现大幅失误（掉分 / 断 Combo）：', optionA: '同曲复打，尝试在本局内修正', optionB: '切换曲目，调整状态后再战', a: { S: 1 }, b: { P: 1 } },
       { id: 20, text: '当前能力尚无法稳定通过的谱面：', optionA: '列入练习计划，持续攻克直至通过', optionB: '暂时搁置，待底力提升后再挑战', a: { P: 1 }, b: { S: 1 } },
-      { id: 21, text: '本局多曲连续成绩明显下滑：', optionA: '使用 Track Skip 提前结束本局', optionB: '打完全部 Track，不因波动中断', a: { M: 1 }, b: { E: 1 } },
+      { id: 21, text: '本局前几首都明显不在状态，最后一首你会：', optionA: '选最熟悉的歌，想确认今天问题出在哪里', optionB: '选一首单纯喜欢的歌，至少让这局开心结束', a: { M: 0.7, C: 0.5 }, b: { E: 1, F: 0.2 } },
       { id: 22, text: '规划 Rating 时，Best50 由新曲 15 首 + 旧曲 35 首构成，你会：', optionA: '区分版本池，有目的地填充 Best 位', optionB: '不太细算，哪首分高自然进 Best', a: { S: 1, M: 0.5 }, b: { P: 1, E: 0.5 } },
       { id: 23, text: '技术成长遇到明显瓶颈期：', optionA: '在社群中讨论，寻求曲目或练法建议', optionB: '维持日常游玩，等待状态自然突破', a: { P: 1 }, b: { E: 1 } },
       { id: 24, text: '关于音游技术的成长，你的看法是：', optionA: '可通过系统练习稳步提升', optionB: '部分能力取决于先天节奏感与协调力', a: { C: 1 }, b: { F: 1 } },
-      { id: 25, text: '关于「舞神」称号（当月游玩曲目数达标）：', optionA: '会纳入个人目标并规划完成', optionB: '不刻意追求，随缘即可', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 26, text: '选歌时遇到 Long 标记曲目（单次游玩消耗 2 track）：', optionA: '核对本局剩余 track，在合适位置安排 Long 曲', optionB: '随意选择，剩余不够则换别的', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 27, text: '舞萌 DX 2026 更新后（PRiSM PLUS 界面、Long 曲、超觉醒等），对新机制：', optionA: '会主动了解并在实战中运用', optionB: '能打歌即可，不太关注版本变动', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 28, text: '关于 ALL PERFECT 在 Rating 中的 +1 额外分（CiRCLE 版本起）：', optionA: '推分时会纳入 AP 目标', optionB: '达成率达标即可，AP 随缘', optionC: '不清楚 / 不在意具体规则', a: { M: 1.4 }, b: { E: 0.5, M: 0.5 }, c: { E: 1.4 } },
-      { id: 29, text: '旅行搭档达 9999 级后可「超觉醒」（等级重置、累计超觉醒次数）：', optionA: '会规划超觉醒以获取无限区域等加成', optionB: '等级够赶路用即可，不刻意超觉', a: { M: 1.4 }, b: { E: 1.4 } },
-      { id: 30, text: '目标曲目尚未取得 FC+（鸟加），但需提前离店：', optionA: '再开 1 PC 集中攻坚', optionB: '改日再访，不在本局勉强', a: { M: 1.4 }, b: { E: 1.4 } }
+      { id: 25, text: '新一期可完成的游戏目标很多，但你的时间有限：', optionA: '会挑出最想完成的几项，按进度安排出勤', optionB: '不会让清单决定何时玩，有精力再去', a: { M: 1, C: 0.25 }, b: { E: 1, F: 0.25 } },
+      { id: 26, text: '可用的游玩时间只剩半小时，但想打的歌很多：', optionA: '会先定下几首优先级最高的歌', optionB: '到选歌界面再决定，当时想打什么更重要', a: { M: 0.8, C: 0.5 }, b: { E: 0.8, F: 0.5 } },
+      { id: 27, text: '版本更新后出现了不熟悉的界面和功能：', optionA: '会先了解变化，弄清它们会怎样影响游玩', optionB: '会在实际游玩中慢慢熟悉，不急着一次看完', a: { C: 0.8, M: 0.5 }, b: { F: 0.8, E: 0.5 } },
+      { id: 28, text: '一首歌的成绩已经很好，但还留着一个很小的遗憾：', optionA: '只要知道还能更好，就会想把它补上', optionB: '会把这份不完美留在那里，去体验更多其他歌', optionC: '要看这首歌对自己有多重要', a: { M: 0.8, S: 0.5 }, b: { E: 0.8, P: 0.5 }, c: { M: 0.3, E: 0.3 } },
+      { id: 29, text: '一个你投入了很久的长期目标终于完成：', optionA: '会很快设定下一个目标，延续成长感', optionB: '会先放慢一段时间，享受不用追赶进度的游玩', a: { M: 1, P: 0.25 }, b: { E: 1, S: 0.25 } },
+      { id: 30, text: '目标曲目尚未取得 FC+（鸟加），但需提前离店：', optionA: '再开 1 PC 集中攻坚', optionB: '改日再访，不在本局勉强', a: { M: 1.4 }, b: { E: 1.4 } },
+      { id: 31, text: '除了舞萌，你玩《明日方舟》的情况更接近：', optionA: '稳定游玩，会关注活动、剧情或高难', optionB: '偶尔玩 / 曾经玩过', optionC: '目前不玩明日方舟', a: { cross: 1.5 }, b: { cross: 0.8, focus: 0.4 }, c: { focus: 1.5 } },
+      { id: 32, text: '舞萌和明日方舟同时有限时内容时，你更可能：', optionA: '两边都规划时间，尽量不落下', optionB: '看当天心情，哪个想玩就玩哪个', optionC: '不玩方舟 / 优先舞萌的出勤目标', a: { cross: 1.2, M: 0.3 }, b: { cross: 0.7, E: 0.3 }, c: { focus: 1.2 } },
+      { id: 33, text: '在《明日方舟》里遇到难关时，你的习惯是：', optionA: '自己反复调整干员与站位', optionB: '参考攻略后快速通关', optionC: '不玩方舟，但在音游里会自己研究手法', optionD: '不玩方舟，也更愿意查资料解决问题', a: { cross: 1, F: 0.3 }, b: { cross: 1, C: 0.3 }, c: { focus: 1, F: 0.3 }, d: { focus: 1, C: 0.3 } },
+      { id: 34, text: '你发现机厅里不少舞萌玩家也在玩《明日方舟》时：', optionA: '会有一种「原来你也玩」的亲切感', optionB: '知道对方也玩，但不会特别在意', optionC: '自己不玩方舟，不太会产生共鸣', a: { cross: 1.3, soc: 0.2 }, b: { cross: 0.6, focus: 0.4 }, c: { focus: 1.3 } },
+      { id: 35, text: '如果机厅朋友也是《明日方舟》玩家：', optionA: '会主动聊卡池、活动或剧情', optionB: '对方提起时会聊几句', optionC: '不玩方舟 / 更想专注打歌', a: { cross: 1.2, soc: 0.2 }, b: { cross: 0.6, lone: 0.2 }, c: { focus: 1.2 } },
+      { id: 36, text: '更能代表你的游戏日常是：', optionA: '机厅打歌与罗德岛日常并行', optionB: '游戏玩得很杂，舞萌和方舟都是其中一部分', optionC: '主要围绕舞萌或其他音游', a: { cross: 1.5 }, b: { cross: 1 }, c: { focus: 1.5 } },
+      { id: 37, text: '选到一首陪伴你很久的歌时，你更在意：', optionA: '今天能不能再把成绩往上推一点', optionB: '熟悉的旋律和谱面带来的安心感', a: { P: 0.9, M: 0.4 }, b: { S: 0.9, E: 0.4 } },
+      { id: 38, text: '心情不好时来到机厅，你通常会：', optionA: '打熟悉的歌，让自己慢慢稳下来', optionB: '打没试过的歌，用新鲜感转换心情', a: { S: 1, E: 0.3 }, b: { P: 1, E: 0.3 } },
+      { id: 39, text: '一个曾经怎么都不会的配置，某天突然接上了：', optionA: '会想弄清自己究竟做对了什么', optionB: '先享受那一刻，身体记住了就好', a: { C: 1 }, b: { F: 1 } },
+      { id: 40, text: '朋友教你的手法真的让你过了卡很久的段落：', optionA: '会记住这套解法，之后也分享给别人', optionB: '会很开心，但之后还是慢慢变成自己的打法', a: { C: 0.8, soc: 0.4 }, b: { F: 0.8, lone: 0.4 } },
+      { id: 41, text: '你和以前常约机厅的朋友渐渐很少一起玩了：', optionA: '会怀念那段日子，也想找机会再约一次', optionB: '接受大家各有节奏，自己玩也很好', a: { soc: 1, E: 0.3 }, b: { lone: 1, S: 0.3 } },
+      { id: 42, text: '朋友在你面前打出了很好的成绩，而你当天一直失常：', optionA: '真心为对方开心，也会被激起斗志', optionB: '为对方开心，但会先给自己一点安静缓冲的时间', a: { soc: 0.8, P: 0.5 }, b: { lone: 0.8, S: 0.5 } },
+      { id: 43, text: '一位陌生玩家在你打完后认真夸你「刚才那把很厉害」：', optionA: '会记得很久，也更愿意和对方聊聊', optionB: '心里很开心，但表面上可能只会说声谢谢', a: { soc: 1 }, b: { lone: 1 } },
+      { id: 44, text: '你更容易因为什么记住一次出勤？', optionA: '和谁一起玩、当时聊了什么', optionB: '自己终于打出了哪个成绩', a: { soc: 1, E: 0.3 }, b: { lone: 0.5, M: 0.8 } },
+      { id: 45, text: '反复失败后终于达成目标的那一刻，你更像：', optionA: '立刻截图分享，想让在乎的人知道', optionB: '自己看着结算画面开心很久', a: { soc: 0.8, P: 0.5 }, b: { lone: 0.8, P: 0.5 } },
+      { id: 46, text: '成绩长时间没有进步时，最让你难受的是：', optionA: '怀疑自己是不是已经到上限了', optionB: '曾经的快乐变成了必须完成的任务', a: { M: 0.8, P: 0.5 }, b: { E: 0.8, S: 0.5 } },
+      { id: 47, text: '打出特别差的一把后，你内心更常出现：', optionA: '「我得证明刚才只是意外」', optionB: '「今天已经够累了，不必再为难自己」', a: { P: 1, M: 0.3 }, b: { S: 1, E: 0.3 } },
+      { id: 48, text: '看到曾经和自己水平相近的人越来越强：', optionA: '会有压力，但也会把它变成继续练的动力', optionB: '会提醒自己，每个人的节奏本来就不一样', a: { P: 0.8, M: 0.5 }, b: { S: 0.8, E: 0.5 } },
+      { id: 49, text: '有一天你突然发现，曾经觉得遥不可及的难度已经能自然地打了：', optionA: '会回看过去的成绩，确认自己走了多远', optionB: '开心过后就继续找下一首想打的歌', a: { M: 0.8, C: 0.5 }, b: { E: 0.8, F: 0.5 } },
+      { id: 50, text: '如果有一天你不再经常打舞萌，最舍不得的可能是：', optionA: '那些只有在机厅才会见到的人', optionB: '戴上手套、站到机台前的熟悉感觉', a: { soc: 1, E: 0.3 }, b: { lone: 0.5, S: 0.8 } },
+      { id: 51, text: '回坑后听到一首熟悉的老歌：', optionA: '会想起当时一起玩的人和发生的事', optionB: '会想看看现在的自己能打到什么成绩', a: { E: 0.7, soc: 0.6 }, b: { M: 0.7, P: 0.6 } },
+      { id: 52, text: '对你来说，Rating 更像是：', optionA: '记录一段时间里自己认真走过的路', optionB: '一个有当然好、没有也不影响快乐的数字', a: { M: 1 }, b: { E: 1 } },
+      { id: 53, text: '舞萌出勤回家后打开《明日方舟》，这种一天对你来说：', optionA: '很熟悉，是两种不同但都很放松的节奏', optionB: '偶尔会有，但不是固定日常', optionC: '不玩方舟，没有这种体验', a: { cross: 1.4, E: 0.2 }, b: { cross: 0.7, focus: 0.3 }, c: { focus: 1.4 } },
+      { id: 54, text: '你在方舟里喜欢的角色或故事，会成为和舞萌朋友熟悉起来的话题吗？', optionA: '会，发现共同喜好很容易拉近距离', optionB: '可能会聊，但不会刻意找同好', optionC: '不玩方舟 / 基本不聊这些', a: { cross: 1.2, soc: 0.4 }, b: { cross: 0.6, lone: 0.2 }, c: { focus: 1.2 } },
+      { id: 55, text: '同时喜欢舞萌和方舟，对你来说更像：', optionA: '两个独立的爱好，恰好都陪了我很久', optionB: '我玩的众多游戏里，刚好有这两个', optionC: '我并不同时玩这两个游戏', a: { cross: 1.4, S: 0.2 }, b: { cross: 0.8, P: 0.2 }, c: { focus: 1.4 } },
+      { id: 56, text: '当方舟日常、活动和出勤计划都挤在一起：', optionA: '虽然有点忙，但都是自己喜欢的事', optionB: '会主动放下一边，不让爱好变成负担', optionC: '不玩方舟，只需安排自己的音游节奏', a: { cross: 1.1, M: 0.3 }, b: { cross: 0.5, E: 0.5 }, c: { focus: 1.2, E: 0.2 } }
     ];
     /**
      *结果页的描述和曲绘将在这里配置
@@ -636,7 +772,21 @@
       SP: { left: 'S 稳定刷分', right: 'P 挑战极限' },
       FC: { left: 'F 手感流', right: 'C 控分流' },
       LS: { left: 'L 独狼', right: 'S 社交' },
-      EM: { left: 'E 娱乐', right: 'M 成绩' }
+      EM: { left: 'E 娱乐', right: 'M 成绩' },
+      HX: { left: 'H 专注音游', right: 'X 跨游共振' }
+    };
+
+    const gameStyleData = {
+      H: {
+        name: '音游本格',
+        summary: '你的游戏人格主场在机厅与音游；方舟经验不是获得完整结果的前提。',
+        tag: '音游本格'
+      },
+      X: {
+        name: '罗德岛跨游玩家',
+        summary: '你会在机厅节奏和罗德岛日常之间自然切换，两边的梗、朋友和挑战也会互相串门。',
+        tag: '方舟跨游'
+      }
     };
 
     const AUDIO = {
@@ -646,6 +796,9 @@
     };
 
     let currentPage = 0;
+    let maxVisitedPage = 0;
+    let activeQuestionIds = [];
+    let activeQuestions = [];
     let audioCtx = null;
     /** @type {HTMLAudioElement|null} */
     let waitingEl = null;
@@ -752,9 +905,62 @@
       });
     }
 
+    function shuffled(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionSet(forceNew = false) {
+      let stored = null;
+      if (!forceNew) {
+        try { stored = JSON.parse(sessionStorage.getItem('wmti_question_set')); } catch {}
+      }
+      const validStored = Array.isArray(stored)
+        && stored.length === SECTIONS.length
+        && stored.every((group, idx) => Array.isArray(group) && group.length === 6 && group.every(id => QUESTION_POOLS[idx].includes(id)));
+      const groups = validStored ? stored : QUESTION_POOLS.map(pool => shuffled(pool).slice(0, 6));
+      sessionStorage.setItem('wmti_question_set', JSON.stringify(groups));
+      activeQuestionIds = groups.flat();
+      activeQuestions = activeQuestionIds.map(id => questions.find(q => q.id === id)).filter(Boolean);
+      return groups;
+    }
+
+    let selectedGroups = buildQuestionSet();
+
     function sectionQuestions(idx) {
-      const s = SECTIONS[idx];
-      return questions.filter(q => q.id >= s.start && q.id <= s.end);
+      return selectedGroups[idx].map(id => questions.find(q => q.id === id)).filter(Boolean);
+    }
+
+    function renderChapterNav() {
+      const nav = document.getElementById('chapterNav');
+      nav.innerHTML = SECTIONS.map((_, idx) => `
+        <button class="chapter-tab" type="button" data-chapter="${idx}" aria-label="前往第 ${idx + 1} 组：${CHAPTER_NAMES[idx]}">
+          <span class="chapter-number">0${idx + 1}</span>
+          <span class="chapter-name">${CHAPTER_NAMES[idx]}</span>
+        </button>
+      `).join('');
+      nav.querySelectorAll('.chapter-tab').forEach(button => {
+        button.addEventListener('click', () => {
+          const target = Number(button.dataset.chapter);
+          if (target <= maxVisitedPage) showPage(target);
+        });
+      });
+      updateChapterNav();
+    }
+
+    function updateChapterNav() {
+      document.querySelectorAll('.chapter-tab').forEach((button, idx) => {
+        const complete = pageComplete(idx);
+        button.classList.toggle('active', idx === currentPage);
+        button.classList.toggle('complete', complete);
+        button.disabled = idx > maxVisitedPage;
+        if (idx === currentPage) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
     }
 
     function renderAllPages() {
@@ -781,14 +987,17 @@
                     data-umami-event-option="${opt.key}"
                     data-umami-event-section="${sec.title}"
                     data-umami-event-page="${idx + 1}"
-                  /> ${opt.label}. ${q[opt.prop]}
+                  />
+                  <span class="option-key">${opt.label}</span>
+                  <span class="option-copy">${q[opt.prop]}</span>
                 </label>
               `;
             }
           }
           return `
             <div class="question" data-qid="${q.id}">
-              <h3>Q${q.id}. ${q.text}</h3>
+              <div class="question-kicker">${String(activeQuestionIds.indexOf(q.id) + 1).padStart(2, '0')} / ${activeQuestionIds.length}</div>
+              <h3>${q.text}</h3>
               <div class="options">
                 ${optionsHtml}
               </div>
@@ -804,14 +1013,17 @@
       quizPagesEl.querySelectorAll('input[type="radio"]').forEach(input => {
         input.addEventListener('change', () => {
           playTap('tick');
+          input.closest('.question')?.classList.add('answered');
           updateProgress();
         });
       });
+      renderChapterNav();
       updatePager();
     }
 
     function showPage(idx) {
       currentPage = Math.max(0, Math.min(SECTIONS.length - 1, idx));
+      maxVisitedPage = Math.max(maxVisitedPage, currentPage);
       quizPagesEl.querySelectorAll('.quiz-page').forEach((el, i) => {
         el.classList.toggle('active', i === currentPage);
       });
@@ -821,7 +1033,7 @@
     }
 
     function countAnswered() {
-      return questions.filter(q => document.querySelector(`input[name="q${q.id}"]:checked`)).length;
+      return activeQuestions.filter(q => document.querySelector(`input[name="q${q.id}"]:checked`)).length;
     }
 
     function pageComplete(pageIdx) {
@@ -830,8 +1042,8 @@
 
     function updateProgress() {
       const n = countAnswered();
-      progressText.textContent = `${n} / ${questions.length}`;
-      progressBar.style.width = `${(n / questions.length) * 100}%`;
+      progressText.textContent = `${n} / ${activeQuestions.length}`;
+      progressBar.style.width = `${(n / activeQuestions.length) * 100}%`;
       updatePager();
     }
 
@@ -846,8 +1058,9 @@
       if (!last) {
         next.disabled = !pageComplete(currentPage);
       } else {
-        sub.disabled = countAnswered() < questions.length;
+        sub.disabled = countAnswered() < activeQuestions.length;
       }
+      updateChapterNav();
     }
 
     function addSparkles() {
@@ -864,24 +1077,37 @@
     }
 
     function aggregateScores() {
-      const score = { S: 0, P: 0, F: 0, C: 0, lone: 0, soc: 0, E: 0, M: 0 };
-      for (const q of questions) {
+      const keys = ['S', 'P', 'F', 'C', 'lone', 'soc', 'E', 'M', 'focus', 'cross'];
+      const rawScore = Object.fromEntries(keys.map(k => [k, 0]));
+      const opportunity = Object.fromEntries(keys.map(k => [k, 0]));
+      for (const q of activeQuestions) {
         const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
         if (!checked) return null;
+        const optionPacks = [q.a, q.b, q.c, q.d, q.e].filter(Boolean);
+        keys.forEach(k => {
+          opportunity[k] += Math.max(0, ...optionPacks.map(pack => pack[k] || 0));
+        });
         let pack;
         if (checked.value === 'a') pack = q.a;
         else if (checked.value === 'b') pack = q.b;
         else if (checked.value === 'c') pack = q.c;
         else if (checked.value === 'd') pack = q.d;
         else if (checked.value === 'e') pack = q.e;
-        Object.keys(pack).forEach(k => { score[k] += pack[k]; });
+        Object.keys(pack).forEach(k => { rawScore[k] += pack[k]; });
       }
+      // 随机卷中每个维度出现的题数可能不同，按本卷可得权重归一化后再判型。
+      const score = Object.fromEntries(keys.map(k => [
+        k,
+        opportunity[k] > 0 ? rawScore[k] / opportunity[k] : 0
+      ]));
       const c1 = score.S >= score.P ? 'S' : 'P';
       const c2 = score.F >= score.C ? 'F' : 'C';
       const c3 = score.lone >= score.soc ? 'L' : 'S';
       const c4 = score.E >= score.M ? 'E' : 'M';
-      const type = c1 + c2 + c3 + c4;
-      return { score, type };
+      const c5 = score.focus >= score.cross ? 'H' : 'X';
+      const baseType = c1 + c2 + c3 + c4;
+      const type = `${baseType}-${c5}`;
+      return { score, rawScore, opportunity, type, baseType, gameStyle: c5 };
     }
 
     function barPercent(a, b) {
@@ -897,22 +1123,25 @@
     }
 
     function fillResult(result, shouldTrack = false) {
-      const data = typeData[result.type];
+      const baseType = result.baseType || result.type.split('-')[0];
+      const gameStyle = result.gameStyle || result.type.split('-')[1] || 'H';
+      const data = typeData[baseType];
+      const style = gameStyleData[gameStyle];
       const codeEl = document.getElementById('typeCode');
       codeEl.textContent = result.type;
       codeEl.classList.remove('pop');
       void codeEl.offsetWidth;
       codeEl.classList.add('pop');
 
-      document.getElementById('typeName').textContent = data.name;
-      document.getElementById('typeSummary').textContent = data.summary;
+      document.getElementById('typeName').textContent = `${data.name} · ${style.name}`;
+      document.getElementById('typeSummary').textContent = `${data.summary} ${style.summary}`;
       document.getElementById('typeQuote').textContent = data.quote;
 
       if (shouldTrack) {
         trackUmami('result', { result: result.type });
       }
 
-      document.getElementById('pillRow').innerHTML = data.tags.map(t => `<span class="pill">${t}</span>`).join('');
+      document.getElementById('pillRow').innerHTML = [...data.tags, style.tag].map(t => `<span class="pill">${t}</span>`).join('');
       document.getElementById('typeTraits').innerHTML = data.traits.map(t => `<li>${t}</li>`).join('');
       document.getElementById('typeImpression').innerHTML = data.impression.map(t => `<li>${t}</li>`).join('');
 
@@ -937,6 +1166,7 @@
       const pFC = barPercent(s.F, s.C);
       const pLS = barPercent(s.lone, s.soc);
       const pEM = barPercent(s.E, s.M);
+      const pHX = barPercent(s.focus, s.cross);
 
       document.getElementById('scoreBars').innerHTML = `
         <div class="score-item">
@@ -955,6 +1185,10 @@
           <div class="score-label"><span>${scoreLabels.EM.left}</span><span>${scoreLabels.EM.right}</span></div>
           <div class="bar"><span style="width:${pEM}%"></span></div>
         </div>
+        <div class="score-item">
+          <div class="score-label"><span>${scoreLabels.HX.left}</span><span>${scoreLabels.HX.right}</span></div>
+          <div class="bar"><span style="width:${pHX}%"></span></div>
+        </div>
       `;
 
       resultSection.classList.add('active');
@@ -968,6 +1202,7 @@
       document.querySelectorAll('input[type="radio"]').forEach(i => { i.checked = false; });
       resultSection.classList.remove('active');
       currentPage = 0;
+      maxVisitedPage = 0;
       renderAllPages();
       showPage(0);
       updateProgress();
@@ -987,7 +1222,7 @@
 
     function saveAnswers() {
       const answers = {};
-      questions.forEach(q => {
+      activeQuestions.forEach(q => {
         const checked = document.querySelector(`input[name="q${q.id}"]:checked`);
         if (checked) answers[q.id] = checked.value;
       });
@@ -1005,7 +1240,10 @@
     function applySavedAnswers(answers) {
       Object.entries(answers).forEach(([id, val]) => {
         const input = document.querySelector(`input[name="q${id}"][value="${val}"]`);
-        if (input) input.checked = true;
+        if (input) {
+          input.checked = true;
+          input.closest('.question')?.classList.add('answered');
+        }
       });
     }
 
@@ -1024,6 +1262,8 @@
 
     function doRestart() {
       localStorage.removeItem('wmti_answers');
+      sessionStorage.removeItem('wmti_question_set');
+      selectedGroups = buildQuestionSet(true);
       document.getElementById('retestBtn').classList.add('hidden');
       playTap('tick');
       restartAll();
@@ -1060,7 +1300,7 @@
       applySavedAnswers(saved);
       updateProgress();
       document.getElementById('retestBtn').classList.remove('hidden');
-      if (countAnswered() === questions.length) {
+      if (countAnswered() === activeQuestions.length) {
         const result = aggregateScores();
         if (result) fillResult(result, false);
       }
